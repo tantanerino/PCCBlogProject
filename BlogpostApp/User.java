@@ -3,7 +3,7 @@ import java.util.ArrayList;
 public class User {
     private int id;
     private String name;
-    private ArrayList<BlogPost> blogPosts;
+    public static ArrayList<BlogPost> blogPosts;
 
     // Constructor
     public User(int id, String name) {
@@ -39,7 +39,5 @@ public class User {
     public ArrayList<BlogPost> getBlogPosts() {
         return blogPosts;
     }
-
-    
 
 }

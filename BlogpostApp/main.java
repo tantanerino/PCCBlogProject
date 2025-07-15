@@ -8,6 +8,8 @@ public class main {
         UserManager userManager = new UserManager();
         int choice;
         boolean isRunning = true;
+        int findId;
+        String findTitle;
 
         while (isRunning) {
             System.out.println("\n=== Blog Manager ===");
@@ -30,6 +32,7 @@ public class main {
                     int id = scanner.nextInt();
                     scanner.nextLine();
 
+
                     System.out.print("Enter your name: ");
                     String name = scanner.nextLine();
                 
@@ -40,7 +43,7 @@ public class main {
                     break;
                 case 3:
                     System.out.print("Enter the ID of the user you'd like to find: ");
-                    int findId = scanner.nextInt();
+                    findId = scanner.nextInt();
                     userManager.modifyUsers(findId);
                     break;
                 case 4:
@@ -49,11 +52,35 @@ public class main {
                     userManager.deleteUser(findId);
                     break;   
                 case 5:
-                    System.out.println("Enter the ID of the user you'd like to add a blog post to: ");
+
+                    System.out.print("Enter the ID of the user you'd like to add a blog post to: ");
                     findId = scanner.nextInt();
                     userManager.addBlogPost(findId);
+                    break;
                 case 6:
-                    
+                    userManager.viewAllBlogPost();
+                    break;
+
+                case 7:
+                    System.out.print("Enter the ID of the user you'd like to modify a blogpost of: ");
+                    findId = scanner.nextInt();
+
+                    scanner.nextLine();
+
+                    System.out.print("Enter title of blogpost you'd like to modify: ");
+                    findTitle = scanner.nextLine();
+
+                    userManager.modifyBlogPost(findId, findTitle);
+                    break;
+
+                case 8:
+                    break;
+                case 9: 
+                    System.out.print("Enter the ID of the user you'd like to add a blog post to: ");
+                    findId = scanner.nextInt();
+                    userManager.viewUserIdBlogPost(findId);
+                    break;
+
                 case 0:
                     isRunning = false;
                     System.out.println("Exiting...");

@@ -1,18 +1,29 @@
 public class BlogPost {
     private String title;
-    private String content;
+    private String entry;
 
-    public BlogPost(String title, String content) {
+    public BlogPost(String title, String entry) {
         this.title = title;
-        this.content = content;
+        this.entry = entry;
     }
 
     public String getTitle() {
         return title;
     }
 
-    public String getContent() {
-        return content;
+    public String getEntry() {
+        return entry;
     }
+
+    public void setTitle(String newTitle){
+        this.title = newTitle;
+    }
+
+    public void setEntry(String newEntry){
+        this.entry = newEntry;
+    }
+
+    
+
 }
 

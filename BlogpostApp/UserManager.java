@@ -1,7 +1,6 @@
 import java.util.ArrayList;
 import java.util.Scanner;
 
-
 public class UserManager{
 
     public static ArrayList<User> users = new ArrayList<>();
@@ -104,14 +103,14 @@ public class UserManager{
     
     }
 
-    public void addBlogPost(int userId){
+    public void addBlogPost(int findId){
         boolean userFound = false;
         for(User user : users){
-            if(userId == user.getId()){
+            if(findId == user.getId()){
                 
                 System.out.print("Enter the title of your blog: ");
                 String title = scanner.nextLine();
-                scanner.nextLine();
+                
                 System.out.print("Enter the entry of your blog: ");
                 String entry = scanner.nextLine();
 
@@ -128,4 +127,111 @@ public class UserManager{
         }
     }
 
+    public void viewAllBlogPost(){
+        if (users.isEmpty()) {
+            System.out.println("No users found.");
+        } else {
+            for (User user : users) {
+
+                
+                ArrayList<BlogPost> posts = user.getBlogPosts();
+                if(posts.isEmpty()){
+                    System.out.println("No posts created...");
+                }
+                else{
+                    System.out.println("----" + user.getName() + " Posts----");
+                        
+                    for(BlogPost post : posts){
+                            System.out.println("- " + post.getTitle());
+                            System.out.println("Entry: " + post.getEntry());
+                    }
+
+                }
+                
+            }
+        }
+    }
+
+    public void modifyBlogPost(int findId, String findTitle){
+
+        boolean userFound = false;
+        boolean titleFound = false;
+
+        for(User user : users){
+            
+            if(findId == user.getId()){
+
+                System.out.println("User found!");
+                userFound = true;
+
+                for(BlogPost blog : user.getBlogPosts()){
+
+                    if(findTitle.equals(blog.getTitle())){
+
+                        titleFound = true;
+
+                        System.out.println("Blog found! What would you like to change? ");
+                        System.out.println("1: Title");
+                        System.out.println("2. Entry");
+                        System.out.print("Choice: ");
+                        int choice = scanner.nextInt();
+
+                        if(choice == 1){
+                            scanner.nextLine();
+                            System.out.print("New title: ");
+                            String newTitle = scanner.nextLine();
+
+                            blog.setTitle(newTitle);
+                        }
+                        else if(choice == 2){
+                            scanner.nextLine();
+                            System.out.print("New entry: ");
+                            String newEntry = scanner.nextLine();
+
+                            blog.setEntry(newEntry);
+                        }
+
+                        break;
+
+                    }
+                }
+            }
+        }
+
+        if(userFound && titleFound){
+            System.out.println("Blog updated successfully!");
+        }
+        else if(userFound && !titleFound){
+            System.out.println("Blog update cancelled.");
+        }
+        else{
+            System.out.println("User can not be found, unsuccessful.");
+        }
+    }
+
+    public void viewUserIdBlogPost(int findId){
+        if (users.isEmpty()) {
+            System.out.println("No users found.");
+        } else {
+            for (User user : users) {
+
+                if(findId == user.getId()){
+                    ArrayList<BlogPost> posts = user.getBlogPosts();
+                    if(posts.isEmpty()){
+                        System.out.println("No posts created...");
+                    }
+                    else{
+                        System.out.println("----Posts----");
+                        
+                        for(BlogPost post : posts){
+                            System.out.println("- " + post.getTitle());
+                            System.out.println("Entry: " + post.getEntry());
+                        }
+
+                    }
+                }
+            }
+        }
+    }
+    
 }
