@@ -51,7 +51,9 @@ public class main {
                 case 5:
                     System.out.println("Enter the ID of the user you'd like to add a blog post to: ");
                     findId = scanner.nextInt();
-                    userManager.addBlogPost(id);
+                    userManager.addBlogPost(findId);
+                case 6:
+                    
                 case 0:
                     isRunning = false;
                     System.out.println("Exiting...");

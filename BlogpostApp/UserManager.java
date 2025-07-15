@@ -104,10 +104,16 @@ public class UserManager{
     
     }
 
-    public void addBlogPost(int userId, String title, String entry){
+    public void addBlogPost(int userId){
         boolean userFound = false;
         for(User user : users){
             if(userId == user.getId()){
+                
+                System.out.print("Enter the title of your blog: ");
+                String title = scanner.nextLine();
+                scanner.nextLine();
+                System.out.print("Enter the entry of your blog: ");
+                String entry = scanner.nextLine();
 
                 user.addBlogPost(title, entry);
                 System.out.println("New blog post added successfully!");
