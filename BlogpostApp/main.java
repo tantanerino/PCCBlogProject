@@ -74,9 +74,13 @@ public class main {
                     break;
 
                 case 8:
+                    scanner.nextLine();
+                    System.out.print("Enter the title of the blog you'd like to remove: ");
+                    findTitle = scanner.nextLine();
+                    userManager.deleteBlogPost(findTitle);
                     break;
                 case 9: 
-                    System.out.print("Enter the ID of the user you'd like to add a blog post to: ");
+                    System.out.print("Enter the ID of the user you'd like to view a blog post of: ");
                     findId = scanner.nextInt();
                     userManager.viewUserIdBlogPost(findId);
                     break;

@@ -209,6 +209,45 @@ public class UserManager{
         }
     }
 
+    public void deleteBlogPost(String findTitle){
+        if (users.isEmpty()) {
+            System.out.println("No users found.");
+        } else {
+            boolean blogFound = false;
+            for(User user : users){
+                ArrayList<BlogPost> blogs = user.getBlogPosts();
+
+                for(BlogPost blog : blogs){
+                    if (blog.getTitle().equalsIgnoreCase(findTitle)) {
+                        System.out.println("Blog Post found under user: " + user.getName());
+                        System.out.println("Title: " + blog.getTitle());
+                        System.out.println("Entry: " + blog.getEntry());
+                        System.out.println("Would you like to delete this post? (y/n): ");
+                        String choice = scanner.nextLine();
+
+                        if(choice.equals("y")){
+                            blogs.remove(blog);
+                        }
+                        else{
+                            System.out.println("Deletion cancelled.");
+                        }
+
+                        blogFound = true;
+                        break;
+                        
+                    }    
+                }
+                if (blogFound) { break; }
+
+            }
+
+            if(!blogFound){
+                System.out.println("No blog post with the title: " + findTitle + " was found. Please try agian.");
+            }
+
+        }
+    }
+
     public void viewUserIdBlogPost(int findId){
         if (users.isEmpty()) {
             System.out.println("No users found.");
@@ -223,9 +262,9 @@ public class UserManager{
                     else{
                         System.out.println("----Posts----");
                         
-                        for(BlogPost post : posts){
-                            System.out.println("- " + post.getTitle());
-                            System.out.println("Entry: " + post.getEntry());
+                        for(BlogPost blog : posts){
+                            System.out.println("- " + blog.getTitle());
+                            System.out.println("Entry: " + blog.getEntry());
                         }
 
                     }
@@ -233,5 +272,5 @@ public class UserManager{
             }
         }
     }
-    
+
 }
