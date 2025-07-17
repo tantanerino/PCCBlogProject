@@ -1,12 +1,9 @@
 package com.example.demo.controller;
 
+import com.example.demo.model.BlogPost;
 import com.example.demo.model.User;
 import com.example.demo.service.UserManager;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 
@@ -31,9 +28,21 @@ public class UserController {
         return userManager.getAllUsers();
     }
 
+    @GetMapping("/{id}")
+    public User getUserById(@PathVariable int id) {
+        return userManager.viewUserById(id);
+    }
+
+    
+
     @PatchMapping("/{id}")
     public void updateUser(@PathVariable int id, @RequestParam String newName) {
         userManager.modifyUsers(id, newName);
+    }
+
+    @DeleteMapping("/{id}")
+    public void deleteUser(@PathVariable int id) {
+        userManager.deleteUser(id);
     }
 
 }
