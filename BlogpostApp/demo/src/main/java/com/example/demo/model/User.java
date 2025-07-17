@@ -1,9 +1,17 @@
+package com.example.demo.model;
 import java.util.ArrayList;
+import java.util.List;
 
 public class User {
     private int id;
     private String name;
-    private ArrayList<BlogPost> blogPosts;
+    //private ArrayList<BlogPost> blogPosts;
+    private List<BlogPost> blogPosts = new ArrayList<>();
+
+
+    public User(){
+        
+    }
 
     // Constructor
     public User(int id, String name) {
@@ -36,7 +44,7 @@ public class User {
         blogPosts.add(new BlogPost(title, entry));
     }
 
-    public ArrayList<BlogPost> getBlogPosts() {
+    public List<BlogPost> getBlogPosts() {
         return blogPosts;
     }
 

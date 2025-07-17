@@ -1,3 +1,5 @@
+package com.example.demo.model;
+
 public class BlogPost {
     private String title;
     private String entry;
@@ -23,6 +25,7 @@ public class BlogPost {
         this.entry = newEntry;
     }
 
+    
     
 
 }
