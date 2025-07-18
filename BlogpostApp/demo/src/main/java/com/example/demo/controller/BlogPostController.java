@@ -3,8 +3,8 @@ package com.example.demo.controller;
 import com.example.demo.model.BlogPost;
 import com.example.demo.model.User;
 //import com.example.demo.model.User;
-import com.example.demo.service.UserManager;
-
+import com.example.demo.service.UserService;
+import com.example.demo.service.BlogService;
 //import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.*;
 
@@ -15,19 +15,20 @@ import java.util.List;
 @RequestMapping("/posts")
 public class BlogPostController {
 
-    private final UserManager userManager;
+    private final UserService userManager;
+    private final BlogService blogService;
 
-    public BlogPostController(UserManager userManager) {
+    public BlogPostController(UserService userManager, BlogService blogService) {
         this.userManager = userManager;
+        this.blogService = blogService;
     }
 
     // Get all blog posts
     @GetMapping
     public List<BlogPost> getAllPosts() {
 
-        UserManager temp = new UserManager();
+        return blogService.getBlogPosts();
 
-        return temp.getBlogPosts();
     }
 
     @GetMapping("/{userId}")
@@ -43,18 +44,18 @@ public class BlogPostController {
     // Add a blog post to a user
     @PostMapping("/{userId}")
     public void addPost(@PathVariable int userId, @RequestBody BlogPost post) {
-        userManager.addBlogPost(userId, post);
+        blogService.addBlogPost(userId, post);
     }
     // Modify a blog post by user ID and title
     @PatchMapping("/{userId}/{title}")
     public void modifyPost(@PathVariable int userId, @PathVariable String title, @RequestBody String entry) {
-        userManager.modifyBlogPosts(userId, title, entry);
+        blogService.modifyBlogPosts(userId, title, entry);
     }
 
     // Delete a blog post by title
     @DeleteMapping("/{title}")
     public void deletePost(@PathVariable String title) {
-        userManager.deleteBlogPost(title);
+        blogService.deleteBlogPost(title);
     }
     
 }

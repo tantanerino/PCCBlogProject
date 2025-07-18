@@ -1,8 +1,8 @@
 package com.example.demo.controller;
 
-import com.example.demo.model.BlogPost;
+//import com.example.demo.model.BlogPost;
 import com.example.demo.model.User;
-import com.example.demo.service.UserManager;
+import com.example.demo.service.UserService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -12,9 +12,9 @@ import java.util.List;
 @RequestMapping("/users")
 public class UserController {
     
-    private final UserManager userManager;
+    private final UserService userManager;
 
-    public UserController(UserManager userManager){
+    public UserController(UserService userManager){
         this.userManager = userManager;
     }
 

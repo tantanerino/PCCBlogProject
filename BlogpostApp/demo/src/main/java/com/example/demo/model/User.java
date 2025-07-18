@@ -8,11 +8,6 @@ public class User {
     //private ArrayList<BlogPost> blogPosts;
     private List<BlogPost> blogPosts = new ArrayList<>();
 
-
-    public User(){
-        
-    }
-
     // Constructor
     public User(int id, String name) {
         this.id = id;
