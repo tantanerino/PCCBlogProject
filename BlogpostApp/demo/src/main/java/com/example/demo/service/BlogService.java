@@ -1,106 +1,109 @@
 package com.example.demo.service;
 
+import java.sql.Date;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.example.demo.model.BlogPost;
 import com.example.demo.model.User;
+import com.example.demo.repository.BlogPostRepository;
+import com.example.demo.repository.UserRepository;
 
 @Service
 public class BlogService {
  
-    public UserService userManager;
+    public UserService userService;
+    BlogPostRepository blogPostRepository;
+    UserRepository userRepository;
+
+    @Autowired
+    public BlogService(BlogPostRepository blogPostRepository, UserRepository userRepository) {
+        this.blogPostRepository = blogPostRepository;
+        this.userRepository = userRepository;
+    }
 
     public BlogService() {
         // Constructor logic if needed
     }
 
-    public List<BlogPost> getBlogPosts() {
+    // Get all blog posts from all users
+     public List<BlogPost> getBlogPosts() {
 
         ArrayList<BlogPost> allBlogs = new ArrayList<>();
-        for (User user : userManager.getAllUsers()) {
-
-                
+        for (User user : userService.viewAllUsers()) {
+            // Add all blog posts from each user to the allBlogs list
             allBlogs.addAll(user.getBlogPosts());
 
         }
-
         return allBlogs;
+
+
     }
 
-    public void addBlogPost(int userId, BlogPost post) {
-        for (User user : userManager.getAllUsers()) {
-            if (user.getId() == userId) {
-                if (post.getTitle() == null || post.getTitle().trim().isEmpty()) {
-                    throw new IllegalArgumentException("Blog post title cannot be empty.");
-                }
-                user.addBlogPost(post.getTitle(), post.getEntry());
-                return;
-            }
+    // Add a blog post to a user
+    public void addBlogPost(Long userId, String title, String entry) {
+        
+        
+        if (title == null || title.trim().isEmpty()) {
+            throw new IllegalArgumentException("Blog post title cannot be empty.");
+        }    
+        if (entry == null || entry.trim().isEmpty()) {
+            throw new IllegalArgumentException("Blog post title cannot be empty.");
+        }          
+
+        User user = userRepository.findByUserId(userId);
+        if(user == null){
+            throw new RuntimeException("User not found with ID: " + userId);
         }
-        throw new RuntimeException("User not found with ID: " + userId);
+
+        BlogPost blogPost = new BlogPost(title, entry);         
+        blogPost.setTitle(title);
+        blogPost.setEntry(entry);
+        blogPost.setCreatedDate(LocalDateTime.now());
+        blogPost.setUser(user);
+        blogPostRepository.save(blogPost);
     }
 
     //modify blogposts
-    public List<BlogPost> modifyBlogPosts(int id, String title, String entry) {
-        for (User user : userManager.getAllUsers()) {
-            if (user.getId() == id) {
-                for (BlogPost post : user.getBlogPosts()) {
-                    if (post.getTitle().equalsIgnoreCase(title)) {
-                        post.setEntry(entry);
-                        return user.getBlogPosts();
-                    }
-                }
-                throw new RuntimeException("Blog post not found with title: " + title);
-            }
+    public BlogPost modifyBlogPosts(Long userId, Long postId, String newTitle, String newEntry) {
+        User user = userRepository.findByUserId(userId);
+        if(user == null){
+            throw new RuntimeException("User field Null");
         }
-        throw new RuntimeException("User or blog post not found");
-    }
-    
-    //delete blogposts
-    /* 
-    public void deleteBlogPost(int id, String title) {
-        for (User user : userManager.getAllUsers()) {
-            if (user.getId() == id) {
-                List<BlogPost> posts = user.getBlogPosts();
-                for (BlogPost post : posts) {
-                    if (post.getTitle().equalsIgnoreCase(title)) {
-                        posts.remove(post);
-                        return;
-                    }
-                }
-                 throw new RuntimeException("Blog post not found with title: " + title);
-            }
+        BlogPost post = blogPostRepository.findByPostId(postId);
+        if(!post.getUser().getId().equals(userId)){
+            throw new RuntimeException("Post does not belong to user");
         }
-        throw new RuntimeException("User not found"); //Throws an error if user is not found
-    }*/
-
-    public void deleteBlogPost(String title) {
-        for (User user : userManager.getAllUsers()) {
-            List<BlogPost> posts = user.getBlogPosts();
-            for (BlogPost post : posts) {
-                if (post.getTitle().equalsIgnoreCase(title)) {
-                    posts.remove(post);
-                    return;
-                }
-            }
+        if(newTitle != null && !newTitle.trim().isEmpty()){
+            post.setTitle(newTitle);
         }
-        throw new RuntimeException("Blog post not found with title: " + title);
+        if(newEntry != null && !newEntry.trim().isEmpty()){
+            post.setEntry(newEntry);
+        }
+        
+        return blogPostRepository.save(post);
     }
 
-
-    //view blogposts by user id
-    public List<BlogPost> viewBlogPostsId(int id) {
-        for (User user : userManager.getAllUsers()) {
-            if (user.getId() == id) {
-                List<BlogPost> posts = user.getBlogPosts();
-                
-                return posts;
-            }
+    public void deleteBlogPost(Long userId, Long postId) {
+        User user = userRepository.findByUserId(userId);
+        BlogPost blogPost = blogPostRepository.findByPostId(postId);
+        if(blogPost == null){
+            throw new RuntimeException("Blog post not found");
         }
-        throw new RuntimeException("User not found with ID: " + id);
+        if (user == null) {
+            throw new RuntimeException("User not found with ID: " + userId);
+        }
+        if(!blogPost.getUser().getId().equals(userId)){
+            throw new RuntimeException("Blog post does not belong to user with ID: " + userId);
+        }
+        blogPostRepository.delete(blogPost);
+    }
 
+    public List<BlogPost> viewBlogPostsByUserId(Long userId) {
+        return blogPostRepository.findByUserId(userId);
     }
 }

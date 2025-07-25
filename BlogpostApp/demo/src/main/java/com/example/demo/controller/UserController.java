@@ -3,46 +3,46 @@ package com.example.demo.controller;
 //import com.example.demo.model.BlogPost;
 import com.example.demo.model.User;
 import com.example.demo.service.UserService;
+
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 
 @RestController
-@RequestMapping("/users")
+@RequestMapping("/api/users")
 public class UserController {
-    
-    private final UserService userManager;
+    @Autowired
+    private final UserService userService;
 
-    public UserController(UserService userManager){
-        this.userManager = userManager;
+    public UserController(UserService userService){
+        this.userService = userService;
     }
 
     @PostMapping
     public void createUser(@RequestBody User user) {
-        userManager.addUser(user.getId(), user.getName());
+        userService.addUser(user.getId(), user.getName(), user.getEmail());
     }
     
-    @GetMapping("/users")
+    @GetMapping
     public List<User> getAllUsers() {
-        return userManager.getAllUsers();
+        return userService.viewAllUsers();
     }
 
     @GetMapping("/{id}")
-    public User getUserById(@PathVariable int id) {
-        return userManager.viewUserById(id);
+    public User getUserById(@PathVariable Long id) {
+        return userService.viewUserById(id);
     }
 
-    
-
     @PatchMapping("/{id}")
-    public void updateUser(@PathVariable int id, @RequestParam String newName) {
-        userManager.modifyUsers(id, newName);
+    public void updateUser(@PathVariable Long id, @RequestParam String newName) {
+        userService.modifyUsers(id, newName);
     }
 
     @DeleteMapping("/{id}")
-    public void deleteUser(@PathVariable int id) {
-        userManager.deleteUser(id);
+    public void deleteUser(@PathVariable Long id) {
+        userService.deleteUser(id);
     }
 
 }

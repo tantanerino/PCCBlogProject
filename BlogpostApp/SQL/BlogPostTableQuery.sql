@@ -1,0 +1,9 @@
+CREATE TABLE BlogPost (
+    PostId INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
+    UserId INT NOT NULL,
+    PostNo VARCHAR(10),
+    PostName VARCHAR(16),
+    PostEntry VARCHAR(MAX),
+    CreatedDt DATETIME DEFAULT GETDATE(),
+    FOREIGN KEY (UserId) REFERENCES [User](UserId)
+)

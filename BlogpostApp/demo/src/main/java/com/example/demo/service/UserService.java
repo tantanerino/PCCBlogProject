@@ -1,69 +1,74 @@
 package com.example.demo.service;
-import java.util.ArrayList;
+import java.sql.Date;
+//import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 //import com.example.demo.model.BlogPost;
 import com.example.demo.model.User;
+import com.example.demo.repository.UserRepository;
 
 
 @Service
 public class UserService{
 
-    public static List<User> users = new ArrayList<>();
-    
+    //public static List<User> users = new ArrayList<>();
+    @Autowired
+    private UserRepository userRepository;
     //Constructor
     public UserService(){}
 
-    public void addUser(int id, String name) {
-        for (User user : users) {
-            if (user.getId() == id) {
-                throw new RuntimeException("User with ID " + id + " already exists.");
-            }
-            else if(user.getName() == name) {
-                throw new RuntimeException("User with name " + name + " already exists.");
-            }
+    public void addUser(Long userId, String name, String email){
+        /*if(userRepository.existsById(userId)){
+            throw new RuntimeException("User with ID " + userId + " already exists.");
+        }*/
+        if(userRepository.existsByName(name)){
+            throw new RuntimeException("User with name " + name + " already exists.");
         }
-        users.add(new User(id, name));
+        if(userRepository.existsByEmail(email)){
+            throw new RuntimeException("User with name " + email + " already exists.");
+        }
+
+        User newUser = new User();
+        //newUser.setId(userId);
+        newUser.setUserName(name);
+        newUser.setEmail(email);
+        newUser.setCreatedDt(new Date(userId)); // optional
+        userRepository.save(newUser);
     }
 
-    public List<User> getAllUsers() {
-        return users;
+    public List<User> viewAllUsers(){
+        return userRepository.findAll();
     }
     
     //view users by id
-    public User viewUserById(int id) {
-        for (User user : users) {
-            if (user.getId() == id) {
-                return user;
-            }
-        }
-        throw new RuntimeException("User not found with ID: " + id);
+    public User viewUserById(Long userId) {
+        return userRepository.findByUserId(userId);
     }
 
-    public void modifyUsers(int id, String newName) {
+    //Modify users by ID
+    public void modifyUsers(Long userId, String newName) {
         if (newName == null || newName.trim().isEmpty()) {
             throw new IllegalArgumentException("New name cannot be empty.");
         }
-        for (User user : users) {
-            if (user.getId() == id) {
-                user.setName(newName);
-                return;
-            }
-        }
-        throw new RuntimeException("User not found with ID: " + id); //Throws an error if user is not found
         
+        User user = userRepository.findByUserId(userId);
+        if (user == null) {
+            throw new RuntimeException("User not found with ID: " + userId);
+        }
+        user.setUserName(newName);
+        userRepository.save(user);
     }
 
-    public void deleteUser(int id) {
-        for (User user : users) {
-            if (user.getId() == id) {
-                users.remove(user);
-                return;
-            }
+    //Delete users by ID
+    public void deleteUser(Long userId) {
+        User user = userRepository.findByUserId(userId);
+        if (user == null) {
+            throw new RuntimeException("User not found with ID: " + userId);
         }
-        throw new RuntimeException("User not found ID: " + id); //Throws an error if user is not found
+        userRepository.delete(user);
     }  
 
 }
